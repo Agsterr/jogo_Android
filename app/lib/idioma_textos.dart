@@ -5,6 +5,15 @@ abstract final class Textos {
 }
 
 const _en = <String, String>{
+  '20 mundos para explorar': '20 worlds to explore',
+  'Circo': 'Circus',
+  'Safári': 'Safari',
+  'Castelo': 'Castle',
+  'Tempestade': 'Storm',
+  'Tesouro': 'Treasure',
+  'Balão': 'Balloon',
+  'Baú do tesouro': 'Treasure chest',
+  '400 fases': '400 stages',
   'Combo é limpar linhas em jogadas SEGUIDAS. Uma limpada sozinha ainda não é combo: a 2ª seguida vale x2, depois x3, x4...': 'Combo means clearing lines on CONSECUTIVE moves. A single clear is not a combo yet: the 2nd in a row is x2, then x3, x4...',
   '1ª jogada: limpa': '1st move: clears',
   '2ª jogada: Combo x2': '2nd move: Combo x2',
@@ -796,6 +805,15 @@ const _en = <String, String>{
 };
 
 const _es = <String, String>{
+  '20 mundos para explorar': '20 mundos para explorar',
+  'Circo': 'Circo',
+  'Safári': 'Safari',
+  'Castelo': 'Castillo',
+  'Tempestade': 'Tormenta',
+  'Tesouro': 'Tesoro',
+  'Balão': 'Globo',
+  'Baú do tesouro': 'Cofre del tesoro',
+  '400 fases': '400 niveles',
   'Combo é limpar linhas em jogadas SEGUIDAS. Uma limpada sozinha ainda não é combo: a 2ª seguida vale x2, depois x3, x4...': 'Combo es limpiar líneas en jugadas SEGUIDAS. Una limpieza sola aún no es combo: la 2.ª seguida vale x2, luego x3, x4...',
   '1ª jogada: limpa': '1.ª jugada: limpia',
   '2ª jogada: Combo x2': '2.ª jugada: Combo x2',

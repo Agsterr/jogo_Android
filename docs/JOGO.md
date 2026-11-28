@@ -74,9 +74,10 @@ Semente = data (`aaaammdd`) num sorteador próprio (mulberry32), para todo mundo
 versão do app. Número do desafio = dias desde 1º/11/2026. Pode repetir; vale a melhor pontuação.
 
 ## Modo Fases (`app/lib/jogo/fases.dart`)
-- **300 fases em 15 mundos** (Doce, Oceano, Vulcão, Floresta, Gelo, Deserto, Galáxia, Neon, Cristal, Selva, Nuvens,
-  Piratas, Robôs, Dragões, Arco-íris), iguais para todos. Da 141 em diante é o "modo mestre": alvos maiores, até 18
-  blocos soltos e folga de peças caindo até 8%.
+- **400 fases em 20 mundos** (Doce, Oceano, Vulcão, Floresta, Gelo, Deserto, Galáxia, Neon, Cristal, Selva, Nuvens,
+  Piratas, Robôs, Dragões, Arco-íris, Circo, Safári, Castelo, Tempestade, Tesouro), iguais para todos. Da 141 em diante é o "modo mestre": alvos maiores, até 18
+  blocos soltos e folga de peças caindo até 8%. Da 301 à 400 a dificuldade fica no máximo da 300 (tabuleiros novos).
+  As fases 1 a 300 não mudam (teste `fases_test` guarda uma assinatura delas).
 - Objetivos: **limpar N linhas**, **fazer N pontos**, **quebrar as pedras**, **linhas de uma cor só** (fase com 3 cores)
   e **combo xN**. As 10 primeiras ensinam um objetivo por vez; a última de cada mundo é um "chefe" de pedras.
 - A dificuldade sobe sozinha: alvos maiores, mais pedras, **blocos soltos** no tabuleiro a partir do 2º mundo e menos
@@ -226,7 +227,7 @@ ouvindo a própria música): liga em *Como jogar > Música de fundo*, só toca c
 
 ## Figuras dos mundos (modo Fases)
 
-- Cada um dos 15 mundos tem uma figura de 10x8 blocos (`app/lib/jogo/figuras.dart`), mostrada no mapa abaixo da fita do mundo.
+- Cada um dos 20 mundos tem uma figura de 10x8 blocos (`app/lib/jogo/figuras.dart`), mostrada no mapa abaixo da fita do mundo.
 - Cada fase vencida revela um pouco do desenho (só pedaços com bloco); na 20ª (o chefe) a figura fica inteira, ganha moldura
   dourada e dá **1 baú** (só na primeira vez). A tela de fase vencida mostra o pedaço novo com contorno branco.
 - Só visual: não muda dificuldade nem pontuação. Testes em `app/test/figuras_test.dart` (capturas 53).

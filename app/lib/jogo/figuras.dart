@@ -139,5 +139,30 @@ class Figura {
       ['..RRRRRR..', '.RRRRRRRR.', 'RROOOOOORR', 'ROOYYYYOOR', 'ROYYGGYYOR', 'ROYGBBGYOR', 'ROYG..GYOR', 'ROYG..GYOR'],
       {'R': 0xFFFF3B5C, 'O': 0xFFFF8A00, 'Y': 0xFFFFD000, 'G': 0xFF2BD96B, 'B': 0xFF3D8BFF},
     ),
+    Figura(
+      'Balão',
+      ['...RRRR...', '..RRRRRR..', '..RWRRRR..', '..RRRRRR..', '...RRRR...', '....RR....', '....SS....', '....SS....'],
+      {'R': 0xFFFF3B5C, 'W': 0xFFFFD6DE, 'S': 0xFFB4A8E0},
+    ),
+    Figura(
+      'Sol',
+      ['Y...YY...Y', '.Y.YYYY.Y.', '..YYYYYY..', 'YYYYOOYYYY', 'YYYYOOYYYY', '..YYYYYY..', '.Y.YYYY.Y.', 'Y...YY...Y'],
+      {'Y': 0xFFFFD000, 'O': 0xFFFF8A00},
+    ),
+    Figura(
+      'Castelo',
+      ['G.G.GG.G.G', 'GGGGGGGGGG', 'GGGGGGGGGG', 'GGGGDDGGGG', 'GGGDDDDGGG', 'GGGDDDDGGG', 'GGGDDDDGGG', 'GGGDDDDGGG'],
+      {'G': 0xFFAEB7D6, 'D': 0xFF7A4B2A},
+    ),
+    Figura(
+      'Raio',
+      ['.....YYY..', '....YYY...', '...YYY....', '..YYYYYYY.', '.....YYY..', '....YYY...', '...YYY....', '..YY......'],
+      {'Y': 0xFFFFD000},
+    ),
+    Figura(
+      'Baú do tesouro',
+      ['..OOOOOO..', '.OOOOOOOO.', 'BBBBBBBBBB', 'OOOOYYOOOO', 'OOOOYYOOOO', 'OOOOOOOOOO', 'OOOOOOOOOO', 'OOOOOOOOOO'],
+      {'O': 0xFFC47A2A, 'B': 0xFF7A4B2A, 'Y': 0xFFFFD000},
+    ),
   ];
 }

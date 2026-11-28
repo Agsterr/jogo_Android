@@ -25,7 +25,7 @@ enum Objetivo {
 class Fase {
   const Fase._(this.numero, this.objetivo, this.alvo, this.pecas, this.inicial, this.cores, this.semente);
 
-  static const total = 300;
+  static const total = 400;
   static const porMundo = 20;
   static const mundos = [
     'Doce',
@@ -43,6 +43,11 @@ class Fase {
     'Robôs',
     'Dragões',
     'Arco-íris',
+    'Circo',
+    'Safári',
+    'Castelo',
+    'Tempestade',
+    'Tesouro',
   ];
 
   final int numero;
@@ -134,12 +139,13 @@ class Fase {
   }
 
   static Fase _gerar(int n) {
-    // As 140 primeiras sobem de 0 a 1; da 141 à 300 o "modo mestre" ([extra] de 0 a 1) aperta mais.
+    // As 140 primeiras sobem de 0 a 1; da 141 à 300 o "modo mestre" ([extra] de 0 a 1) aperta mais; da 301 em diante
+    // fica no máximo (mesma dificuldade da 300, com tabuleiros e peças novos).
     // (Fórmula das 140 primeiras igual à de antes: quem já jogou não vê a fase mudar.)
     final dificuldade = math.min(1.0, (n - 1) / 139);
-    final extra = math.max(0, n - 140) / 160;
+    final extra = math.min(1.0, math.max(0, n - 140) / 160);
     final objetivo = _objetivo(n);
-    // Folga sobre o que o robô precisou: 80% a mais no começo, 12% na 140, 8% na 300; chefes mais apertados.
+    // Folga sobre o que o robô precisou: 80% a mais no começo, 12% na 140, 8% na 300 em diante; chefes mais apertados.
     final folga = 1.8 - 0.68 * dificuldade - 0.04 * extra - (n % porMundo == 0 ? 0.08 : 0);
     var alvo = switch (objetivo) {
       Objetivo.linhas => 2 + (dificuldade * 14).round() + (extra * 4).round(),

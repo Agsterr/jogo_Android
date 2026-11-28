@@ -196,7 +196,12 @@ Color corDoMundo(int mundo) => const [
   Color(0xFF95A5C6), // Robôs
   Color(0xFFE74C3C), // Dragões
   Color(0xFFFFB800), // Arco-íris
-][mundo % 15];
+  Color(0xFFFF5E9C), // Circo
+  Color(0xFFD9A441), // Safári
+  Color(0xFF8E9BC9), // Castelo
+  Color(0xFF5C6BFF), // Tempestade
+  Color(0xFFE8B923), // Tesouro
+][mundo % 20];
 
 /// Caminho pontilhado ligando as fases (aceso até a fase atual).
 class _Trilha extends CustomPainter {

@@ -107,7 +107,7 @@ void main() {
   });
 
   testWidgets('3 mapa', (tester) async {
-    await vitrine(tester, '3-fases', '300 fases', '15 mundos para explorar', MapaTela(servicos: await servicos()));
+    await vitrine(tester, '3-fases', '400 fases', '20 mundos para explorar', MapaTela(servicos: await servicos()));
   });
 
   testWidgets('4 pedras', (tester) async {

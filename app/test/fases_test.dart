@@ -53,4 +53,18 @@ void main() {
     p.jogadas = f.pecas - 1;
     expect(f.estrelas(p), 1);
   });
+
+  test('as 300 primeiras fases não mudaram com as fases novas (quem já jogou vê as mesmas) e há 400 em 20 mundos', () {
+    expect(Fase.total, 400);
+    expect(Fase.mundos.length, Fase.total ~/ Fase.porMundo);
+    var h = 0;
+    for (var n = 1; n <= 300; n++) {
+      final f = Fase.numero(n);
+      final s = '${f.objetivo.name}|${f.alvo}|${f.pecas}|${f.cores}|${f.semente}|${f.inicial.join(',')}';
+      for (final c in s.codeUnits) {
+        h = (h * 31 + c) & 0x7fffffff;
+      }
+    }
+    expect(h, 838266592, reason: 'a fórmula das fases 1 a 300 mudou: jogadores veriam fases diferentes');
+  });
 }

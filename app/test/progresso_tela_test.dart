@@ -41,7 +41,7 @@ void main() {
     );
     await tester.pumpWidget(appDeTeste(a, tela: ProgressoTela(servicos: a)));
     await tester.pump();
-    expect(find.textContaining('Fase 12 de 300'), findsOneWidget);
+    expect(find.textContaining('Fase 12 de 400'), findsOneWidget);
     await capturar(tester, '26-salvar-progresso');
     await tester.tap(find.text('COPIAR CÓDIGO').first);
     await tester.pump();
