@@ -1,5 +1,6 @@
 import 'package:encaixa/jogo/fases.dart';
 import 'package:encaixa/jogo/figuras.dart';
+import 'package:encaixa/jogo/sorteio.dart';
 import 'package:encaixa/telas/mapa_tela.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -80,6 +81,7 @@ void main() {
     await jogarPelaTela(tester);
     expect(find.text('Fase 1 concluída!'), findsOneWidget);
     expect(s.progresso.rodadas, 1, reason: 'fase vencida conta como rodada para a política de anúncios');
+    expect(s.progresso.sequencia(Sorteio.sementeDoDia(s.hoje())), 1, reason: 'jogar uma fase já acende o fogo do dia');
     expect(s.progresso.partidas, 0);
     await capturar(tester, '54-fase-figura');
     expect(tester.takeException(), isNull);

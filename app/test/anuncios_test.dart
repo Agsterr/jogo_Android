@@ -31,7 +31,7 @@ void main() {
     final p = await Progresso.carregar();
     expect(p.rodadasParaAnuncios, 0);
     for (var i = 0; i < 4; i++) {
-      await p.contarRodada();
+      await p.contarRodada(20261112);
     }
     expect(p.rodadas, 4);
     expect(p.partidas, 0);

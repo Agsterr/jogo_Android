@@ -485,7 +485,7 @@ class _JogoTelaState extends State<JogoTela> with SingleTickerProviderStateMixin
       if (widget.zen) {
         _abrirEspaco();
       } else if (widget.duelo != null) {
-        _s.progresso.contarRodada();
+        _contarRodada();
         setState(() => _fim = _Fim.resultado);
       } else if (widget.puzzle != null) {
         _encerrarPuzzle();
@@ -517,7 +517,7 @@ class _JogoTelaState extends State<JogoTela> with SingleTickerProviderStateMixin
       _s.sons.tocar(Som.combo);
       // Quem precisou de ajuda leva no máximo 1 estrela.
       final estrelas = _ajudou ? 1 : fase.estrelas(_partida);
-      await _s.progresso.contarRodada();
+      await _contarRodada();
       final primeiraVez = _s.progresso.estrelasDaFase(fase.numero) == 0;
       final gemas = await _s.progresso.concluirFase(fase.numero, estrelas);
       _figuraCompleta = primeiraVez && fase.chefe;
@@ -536,7 +536,7 @@ class _JogoTelaState extends State<JogoTela> with SingleTickerProviderStateMixin
       }
     } else if (_restantes(fase) <= 0 || _partida.fimDeJogo) {
       _s.sons.tocar(Som.fim);
-      await _s.progresso.contarRodada();
+      await _contarRodada();
       final falhas = await _s.progresso.registrarFalhaNaFase(fase.numero);
       if (!mounted) return;
       setState(() {
@@ -686,7 +686,7 @@ class _JogoTelaState extends State<JogoTela> with SingleTickerProviderStateMixin
 
   Future<void> _encerrarPuzzle() async {
     final puzzle = widget.puzzle!;
-    await _s.progresso.contarRodada();
+    await _contarRodada();
     final estrelas = estrelasDoPuzzle(_partida.linhas, puzzle.meta);
     final gemas = await _s.progresso.registrarPuzzle(_dia, estrelas);
     if (!mounted) return;
@@ -697,9 +697,25 @@ class _JogoTelaState extends State<JogoTela> with SingleTickerProviderStateMixin
     });
   }
 
+  /// Gemas que o prêmio de sequência (marco de 3, 7, 14 ou 30 dias) pagou nesta rodada.
+  int _gemasDaSequencia = 0;
+
+  /// Conta a rodada que terminou (anúncios e fogo). Se ela fechou um marco do fogo, avisa na tela.
+  Future<void> _contarRodada() async {
+    final gemas = await _s.progresso.contarRodada(_dia);
+    if (gemas <= 0) return;
+    _gemasDaSequencia = gemas;
+    // No Desafio o resultado já mostra o marco; nos outros modos aparece um aviso.
+    if (!widget.diario && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(t('🔥 {0} dias seguidos! +{1} gemas', [_s.progresso.sequencia(_dia), gemas]))),
+      );
+    }
+  }
+
   Future<void> _encerrar() async {
     await _s.progresso.apagarPartida(_chave);
-    await _s.progresso.contarRodada();
+    await _contarRodada();
     final pontos = _partida.pontos;
     final recorde = widget.relampago
         ? await _s.progresso.fimDoRelampago(pontos)
@@ -725,7 +741,7 @@ class _JogoTelaState extends State<JogoTela> with SingleTickerProviderStateMixin
     if (!mounted) return;
     setState(() {
       _novoRecorde = recorde;
-      _gemasDesafio = gemasDesafio;
+      _gemasDesafio = gemasDesafio + (widget.diario ? _gemasDaSequencia : 0);
       _gemasAmigo = gemasAmigo;
       _gemasRelampago = gemasRelampago;
       _fim = _Fim.resultado;

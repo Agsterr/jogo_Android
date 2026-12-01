@@ -144,9 +144,11 @@ void main() {
       }
       expect(passe.progresso.baus, 4, reason: 'níveis 5, 10, 15 e 20');
 
-      final seq = await servicosDeTeste(valores: {'sequencia': 13, 'desafioFeito': 20261111});
+      final seq = await servicosDeTeste(valores: {'sequencia': 13, 'diaAtivo': 20261111});
+      await seq.progresso.contarRodada(20261112);
+      expect(seq.progresso.baus, 1, reason: 'o dia 14 de fogo dá um baú');
       await seq.progresso.concluirDesafio(20261112, 100);
-      expect(seq.progresso.baus, 2, reason: 'o Desafio dá um e o dia 14 dá mais um');
+      expect(seq.progresso.baus, 2, reason: 'e o Desafio dá mais um');
     });
 
     test(

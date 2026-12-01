@@ -16,6 +16,7 @@ abstract final class CodigoProgresso {
     'gemas',
     'partidas',
     'desafioFeito',
+    'diaAtivo',
     'desafioPontos',
     'sequencia',
     'sequenciaMax',

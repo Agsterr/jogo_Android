@@ -80,8 +80,9 @@ void main() {
       expect(p.gemas, 5);
     });
 
-    test('sequência máxima e desafios feitos sobem ao concluir o Desafio', () async {
-      final s = await servicosDeTeste(valores: {'sequencia': 2, 'desafioFeito': 20261111});
+    test('sequência máxima sobe ao jogar e desafios feitos sobem ao concluir o Desafio', () async {
+      final s = await servicosDeTeste(valores: {'sequencia': 2, 'diaAtivo': 20261111});
+      await s.progresso.contarRodada(20261112);
       await s.progresso.concluirDesafio(20261112, 100);
       expect(s.progresso.estatisticas.sequenciaMax, 3);
       expect(s.progresso.estatisticas.desafios, 1);

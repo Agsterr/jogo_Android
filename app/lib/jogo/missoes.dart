@@ -77,7 +77,7 @@ Map<TipoMissao, int> contagemDaJogada(Jogada j) => {
   TipoMissao.limpo: j.tabuleiroLimpo ? 1 : 0,
 };
 
-/// Prêmio da sequência de dias jogando o Desafio do dia.
+/// Prêmio da sequência de dias seguidos jogando (qualquer modo).
 int premioDaSequencia(int dias) => switch (dias) {
   3 => 5,
   7 => 15,

@@ -126,7 +126,7 @@ class _InicioTelaState extends State<InicioTela> {
                                 aoTocar: () => showDialog<void>(
                                   context: context,
                                   builder: (_) =>
-                                      _DialogoSequencia(dias: p.sequencia(dia), feitoHoje: p.desafioFeito == dia),
+                                      _DialogoSequencia(dias: p.sequencia(dia), feitoHoje: p.diaAtivo == dia),
                                 ),
                               ),
                             ],
@@ -620,7 +620,7 @@ class _Sequencia extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Tooltip(
-    message: t('Dias seguidos no Desafio do dia'),
+    message: t('Dias seguidos jogando'),
     child: GestureDetector(
       onTap: aoTocar,
       child: Container(
@@ -655,7 +655,7 @@ class _DialogoSequencia extends StatelessWidget {
       scrollable: true,
       title: FittedBox(
         fit: BoxFit.scaleDown,
-        child: Text(t('Sequência do Desafio'), textAlign: TextAlign.center),
+        child: Text(t('Sua sequência'), textAlign: TextAlign.center),
       ),
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -676,7 +676,7 @@ class _DialogoSequencia extends StatelessWidget {
                 ? t('Todos os marcos conquistados!')
                 : (feitoHoje
                       ? t('Hoje já valeu. Faltam {0} para o próximo prêmio.', [proximo - dias])
-                      : t('Jogue o Desafio de hoje: faltam {0} para o próximo prêmio.', [proximo - dias])),
+                      : t('Jogue hoje: faltam {0} para o próximo prêmio.', [proximo - dias])),
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 14, height: 1.3),
           ),

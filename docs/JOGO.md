@@ -254,3 +254,10 @@ ouvindo a própria música): liga em *Como jogar > Música de fundo*, só toca c
 - Perdeu a **mesma fase 2 vezes seguidas** (e a cada 2 depois): a dica abre sozinha e a tela de derrota mostra o cartão "Está difícil?
   Veja uma dica com exemplo" (`Progresso.falhasNaFase`, zera ao vencer). Testes: `app/test/dicas_fases_test.dart`, capturas 70 a 72.
 - A dica do **Combo** foi reescrita: combo = limpar linha em jogadas seguidas (x1, x2, x3, x4...); até 2 jogadas sem limpar no meio.
+
+## Fogo (dias seguidos jogando)
+- O fogo 🔥 da tela inicial conta os **dias seguidos em que o jogador termina uma rodada** (partida, fase, puzzle, Relâmpago, Arena, duelo ou
+  Desafio). Antes só contava o Desafio do dia, então quem só jogava fases via 0. Zen não conta (não termina).
+- Prêmios de 3, 7, 14 e 30 dias (gemas, baú nos 14 e 30, tema Chama aos 30) são pagos na **primeira rodada do dia** (`Progresso.registrarDiaAtivo`);
+  se não for no Desafio, aparece um aviso. Pular um dia zera; há a recuperação 1 vez por semana. Quem já tinha fogo continua dele.
+- O Desafio continua dando +5 gemas, baú, figurinha e XP; só não mexe mais no fogo sozinho.

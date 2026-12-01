@@ -5,6 +5,16 @@ abstract final class Textos {
 }
 
 const _en = <String, String>{
+  '🔥 {0} dias seguidos! +{1} gemas': '🔥 {0} days in a row! +{1} gems',
+  'Dias seguidos jogando': 'Days in a row playing',
+  'Sua sequência': 'Your streak',
+  'Jogue hoje: faltam {0} para o próximo prêmio.': 'Play today: {0} to go for the next prize.',
+  'Jogue para ganhar +5 gemas. Jogar qualquer coisa no dia mantém a sua sequência 🔥.':
+      'Play to earn +5 gems. Playing anything during the day keeps your streak 🔥.',
+  'Prêmios extras com 3, 7, 14 e 30 dias seguidos jogando.': 'Extra prizes at 3, 7, 14 and 30 days in a row.',
+  '3 dias seguidos jogando': '3 days in a row playing',
+  '7 dias seguidos jogando': '7 days in a row playing',
+  '30 dias seguidos jogando': '30 days in a row playing',
   '20 mundos para explorar': '20 worlds to explore',
   'Circo': 'Circus',
   'Safári': 'Safari',
@@ -805,6 +815,16 @@ const _en = <String, String>{
 };
 
 const _es = <String, String>{
+  '🔥 {0} dias seguidos! +{1} gemas': '🔥 ¡{0} días seguidos! +{1} gemas',
+  'Dias seguidos jogando': 'Días seguidos jugando',
+  'Sua sequência': 'Tu racha',
+  'Jogue hoje: faltam {0} para o próximo prêmio.': 'Juega hoy: faltan {0} para el próximo premio.',
+  'Jogue para ganhar +5 gemas. Jogar qualquer coisa no dia mantém a sua sequência 🔥.':
+      'Juega para ganar +5 gemas. Jugar cualquier cosa en el día mantiene tu racha 🔥.',
+  'Prêmios extras com 3, 7, 14 e 30 dias seguidos jogando.': 'Premios extra con 3, 7, 14 y 30 días seguidos jugando.',
+  '3 dias seguidos jogando': '3 días seguidos jugando',
+  '7 dias seguidos jogando': '7 días seguidos jugando',
+  '30 dias seguidos jogando': '30 días seguidos jugando',
   '20 mundos para explorar': '20 mundos para explorar',
   'Circo': 'Circo',
   'Safári': 'Safari',

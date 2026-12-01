@@ -43,7 +43,12 @@ class Progresso extends ChangeNotifier {
   /// entre partidas: quem só joga Fases também passa a ver (antes só `partidas` contava e ele nunca via anúncio).
   int get rodadas => _prefs.getInt('rodadas') ?? 0;
 
-  Future<void> contarRodada() => _prefs.setInt('rodadas', rodadas + 1);
+  /// Conta uma rodada terminada em [dia] (aaaammdd): vale para os anúncios e também para o fogo (dias seguidos jogando).
+  /// Devolve as gemas do prêmio de sequência, se este dia fechou um marco (3, 7, 14 ou 30 dias).
+  Future<int> contarRodada(int dia) async {
+    await _prefs.setInt('rodadas', rodadas + 1);
+    return registrarDiaAtivo(dia);
+  }
 
   /// Quem já tinha partidas antes desta contagem não volta ao período sem anúncios.
   int get rodadasParaAnuncios => rodadas > partidas ? rodadas : partidas;
@@ -122,17 +127,40 @@ class Progresso extends ChangeNotifier {
     return novo;
   }
 
-  /// Dias seguidos jogando o Desafio do dia (zera se pular um dia).
+  /// Último dia (aaaammdd) em que o jogador terminou uma rodada de qualquer modo. Quem já tinha sequência do Desafio
+  /// continua de onde estava (usa o dia do último Desafio enquanto não houver outro).
+  int get diaAtivo => _prefs.getInt('diaAtivo') ?? (_prefs.containsKey('sequencia') ? desafioFeito : 0);
+
+  /// Dias seguidos jogando, em qualquer modo (zera se pular um dia). É o número do fogo na tela inicial.
   int sequencia(int hoje) {
-    final ultimo = desafioFeito;
+    final ultimo = diaAtivo;
     if (ultimo != hoje && ultimo != diaAnterior(hoje)) return 0;
     return _prefs.getInt('sequencia') ?? 0;
+  }
+
+  /// Marca [dia] como dia jogado. Na primeira rodada do dia o fogo sobe 1 e paga o prêmio do marco (se for um).
+  /// Devolve as gemas desse prêmio (0 se não foi marco ou se o dia já tinha sido contado).
+  Future<int> registrarDiaAtivo(int dia) async {
+    if (diaAtivo == dia) return 0;
+    final dias = sequencia(dia) + 1;
+    await _prefs.setInt('sequencia', dias);
+    if (dias > (_prefs.getInt('sequenciaMax') ?? 0)) await _prefs.setInt('sequenciaMax', dias);
+    await _prefs.setInt('diaAtivo', dia);
+    final gemas = premioDaSequencia(dias);
+    if (gemas > 0) await ganharGemas(gemas);
+    if (dias == 14 || dias == 30) await ganharBau(); // marcos de 14 e 30 dias dão um baú
+    // Prêmio de 30 dias: tema exclusivo, guardado para sempre.
+    for (final t in TemaDeBlocos.todos) {
+      if (t.marcoDias != null && dias >= t.marcoDias!) await guardarTema(t);
+    }
+    notifyListeners();
+    return gemas;
   }
 
   /// Sequência que acabou ontem (pulou só um dia) e ainda pode ser recuperada: 1 vez por semana.
   int sequenciaPerdida(int hoje) {
     final ontem = diaAnterior(hoje);
-    if (desafioFeito != diaAnterior(ontem)) return 0;
+    if (diaAtivo != diaAnterior(ontem)) return 0;
     final ultimaVez = _prefs.getInt('sequenciaSalva') ?? 0;
     if (ultimaVez != 0 && diasEntre(ultimaVez, hoje) < 7) return 0;
     return _prefs.getInt('sequencia') ?? 0;
@@ -141,7 +169,7 @@ class Progresso extends ChangeNotifier {
   /// Recupera a sequência como se o desafio de ontem tivesse sido feito.
   Future<bool> recuperarSequencia(int hoje) async {
     if (sequenciaPerdida(hoje) == 0) return false;
-    await _prefs.setInt('desafioFeito', diaAnterior(hoje));
+    await _prefs.setInt('diaAtivo', diaAnterior(hoje));
     await _prefs.setInt('sequenciaSalva', hoje);
     notifyListeners();
     return true;
@@ -183,20 +211,13 @@ class Progresso extends ChangeNotifier {
     if (bonusFaixa > 0) await ganharGemas(bonusFaixa);
     var gemasGanhas = 0;
     if (primeiraVez) {
-      final dias = sequencia(dia) + 1;
-      await _prefs.setInt('sequencia', dias);
-      if (dias > (_prefs.getInt('sequenciaMax') ?? 0)) await _prefs.setInt('sequenciaMax', dias);
+      // O fogo (dias seguidos) agora sobe em `registrarDiaAtivo`, na primeira rodada do dia, em qualquer modo.
       await _prefs.setInt('desafiosTotal', (_prefs.getInt('desafiosTotal') ?? 0) + 1);
-      gemasGanhas = 5 + premioDaSequencia(dias);
+      gemasGanhas = 5;
       await contarMissao(dia, TipoMissao.desafio, 1);
       await ganharFigurinha(dia * 31 + 2);
       await ganharXpDoPasse(dia, XpDoPasse.desafio);
       await ganharBau(); // todo Desafio concluído dá um baú de itens
-      if (dias == 14 || dias == 30) await ganharBau(); // e os marcos de 14 e 30 dias, mais um
-      // Prêmio de 30 dias: tema exclusivo, guardado para sempre.
-      for (final t in TemaDeBlocos.todos) {
-        if (t.marcoDias != null && dias >= t.marcoDias!) await guardarTema(t);
-      }
     }
     await _prefs.setInt('desafioFeito', dia);
     await _prefs.setInt('desafioPontos', pontos);
