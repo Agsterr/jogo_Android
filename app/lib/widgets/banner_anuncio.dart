@@ -77,7 +77,11 @@ class _BannerAnuncioState extends State<BannerAnuncio> {
         if (widget.progresso.livreDeAnuncios || ad == null || !_carregado) return const SizedBox.shrink();
         return SafeArea(
           top: false,
-          child: SizedBox(width: ad.size.width.toDouble(), height: ad.size.height.toDouble(), child: AdWidget(ad: ad)),
+          child: SizedBox(
+            width: ad.size.width.toDouble(),
+            height: ad.size.height.toDouble(),
+            child: AdWidget(ad: ad),
+          ),
         );
       },
     );
