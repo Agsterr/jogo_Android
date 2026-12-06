@@ -19,6 +19,7 @@ import '../jogo/sorteio.dart';
 import '../jogo/temas.dart';
 import '../servicos/progresso.dart';
 import '../servicos/servicos.dart';
+import '../widgets/banner_anuncio.dart';
 import '../tema.dart';
 import '../widgets/dicas.dart';
 import '../widgets/doce.dart';
@@ -101,6 +102,7 @@ class _InicioTelaState extends State<InicioTela> {
     final hoje = servicos.hoje();
     final dia = Sorteio.sementeDoDia(hoje);
     return Scaffold(
+      bottomNavigationBar: BannerAnuncio(progresso: p),
       body: FundoJogo(
         child: Stack(
           children: [

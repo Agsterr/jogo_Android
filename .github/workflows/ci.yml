@@ -47,10 +47,13 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
           ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
+          ADMOB_BANNER: ${{ secrets.ADMOB_BANNER }}
         run: |
           DEFINES="--dart-define=ADMOB_PREMIADO=${{ secrets.ADMOB_PREMIADO }} --dart-define=ADMOB_INTERSTICIAL=${{ secrets.ADMOB_INTERSTICIAL }}"
           # Sem os segredos, os IDs ficam vazios e o app usa os de teste.
           [ -z "${{ secrets.ADMOB_PREMIADO }}" ] && DEFINES=""
+          # O banner dos menus é opcional: sem o secret, o app usa o ID de teste.
+          [ -n "$ADMOB_BANNER" ] && DEFINES="$DEFINES --dart-define=ADMOB_BANNER=$ADMOB_BANNER"
           flutter build apk --release $DEFINES
           flutter build appbundle --release $DEFINES
       # O Google Cloud / Play Games pede o SHA-1 da chave que assinou o app. Aparece no resumo desta execução.

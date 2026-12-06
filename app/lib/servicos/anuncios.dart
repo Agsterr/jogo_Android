@@ -36,6 +36,9 @@ class PoliticaIntersticial {
   }
 }
 
+/// Vira true quando o SDK do AdMob iniciou (o banner dos menus espera por isso).
+final ValueNotifier<bool> anunciosProntos = ValueNotifier(false);
+
 /// Anúncios do jogo. A versão "nenhum" serve para testes e plataformas sem AdMob.
 abstract class Anuncios {
   Future<void> iniciar();
@@ -79,6 +82,7 @@ class AnunciosAdMob implements Anuncios {
     await MobileAds.instance.initialize();
     _carregarPremiado();
     _carregarIntersticial();
+    anunciosProntos.value = true;
   }
 
   /// Formulário de consentimento do Google (UMP): aparece só onde a lei exige.
