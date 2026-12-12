@@ -9,6 +9,7 @@ class Evento {
     this.fim, {
     this.tema,
     this.gemasEmDobro = true,
+    this.descontoTemas = 0,
     this.cores = const [Color(0xFFFF2E7E), Color(0xFFFF8A00)],
   });
 
@@ -23,6 +24,9 @@ class Evento {
   final String? tema;
   final bool gemasEmDobro;
 
+  /// Desconto (em %) no preço em gemas dos temas da Loja durante o evento.
+  final int descontoTemas;
+
   /// Degradê do banner.
   final List<Color> cores;
 
@@ -34,10 +38,20 @@ final eventos = [
   Evento(
     'natal-2026',
     'Natal',
-    DateTime(2026, 12, 18),
+    DateTime(2026, 12, 14),
     DateTime(2026, 12, 27),
     tema: 'natal',
+    descontoTemas: 30,
     cores: [Color(0xFFE53935), Color(0xFF2E7D32)],
+  ),
+  Evento(
+    'ano-novo-2027',
+    'Ano Novo',
+    DateTime(2026, 12, 27),
+    DateTime(2027, 1, 4),
+    tema: 'ano-novo',
+    descontoTemas: 30,
+    cores: [Color(0xFF1A237E), Color(0xFFFFB300)],
   ),
   Evento('carnaval-2027', 'Carnaval', DateTime(2027, 2, 5), DateTime(2027, 2, 11)),
 ];
@@ -48,6 +62,12 @@ Evento? eventoAtivo(DateTime agora) {
   }
   return null;
 }
+
+/// Desconto (%) nos temas da Loja neste momento: o do evento ativo, ou 0.
+int descontoDosTemas(DateTime agora) => eventoAtivo(agora)?.descontoTemas ?? 0;
+
+/// Preço em gemas depois do desconto de [percentual] (arredonda para o inteiro mais próximo).
+int precoComDesconto(int preco, int percentual) => (preco * (100 - percentual) / 100).round();
 
 /// Sexta 18h até domingo 23h59.
 bool fimDeSemana(DateTime d) =>

@@ -4,6 +4,7 @@ import 'dart:ui' show Color;
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../jogo/festas.dart';
 import '../jogo/album.dart';
 import '../jogo/amigo.dart';
 import '../jogo/bau.dart';
@@ -350,8 +351,10 @@ class Progresso extends ChangeNotifier {
       (t.assinante && assinante) ||
       (t.evento != null && t.evento == eventoAtivo);
 
-  Future<bool> comprarTema(TemaDeBlocos t) async {
-    if (t.preco == 0 || temTema(t) || !await gastarGemas(t.preco)) return false;
+  /// Compra o tema por [preco] gemas (o da Loja, que pode ter desconto); sem [preco], usa o preço de tabela.
+  Future<bool> comprarTema(TemaDeBlocos t, {int? preco}) async {
+    final valor = preco ?? t.preco;
+    if (t.preco == 0 || temTema(t) || !await gastarGemas(valor)) return false;
     await _prefs.setStringList('temas', [...?_prefs.getStringList('temas'), t.id]);
     notifyListeners();
     return true;
@@ -367,6 +370,33 @@ class Progresso extends ChangeNotifier {
     await _prefs.setString('tema', t.id);
     Cores.pecas = t.cores;
     notifyListeners();
+  }
+
+  // ---------- festas de fim de ano ----------
+
+  /// Dias do calendário de festas já pegos (chave aaaammdd).
+  Set<int> get festasPegas => {...?_prefs.getStringList('festasPegas')?.map(int.tryParse).whereType<int>()};
+
+  /// Presentes das festas que já abriram e ainda não foram pegos.
+  int festasProntas(DateTime agora) {
+    final pegas = festasPegas;
+    return [
+      for (var i = 0; i < Festas.abertos(agora); i++)
+        if (!pegas.contains(Festas.chave(i))) i,
+    ].length;
+  }
+
+  /// Pega o presente do dia [i] do calendário. Devolve o que ganhou, ou `null` se ainda não abriu ou já foi pego.
+  /// Encaixa+ recebe as gemas em dobro.
+  Future<PresenteDeFesta?> pegarPresenteDeFesta(int i, DateTime agora) async {
+    if (i < 0 || i >= Festas.abertos(agora) || festasPegas.contains(Festas.chave(i))) return null;
+    final base = Festas.presente(i);
+    final gemas = base.gemas * (assinante ? 2 : 1);
+    await _prefs.setStringList('festasPegas', [...festasPegas.map((e) => '$e'), '${Festas.chave(i)}']);
+    await ganharGemas(gemas);
+    if (base.baus > 0) await ganharBau(base.baus);
+    notifyListeners();
+    return PresenteDeFesta(gemas: gemas, baus: base.baus, nome: base.nome);
   }
 
   // ---------- fases ----------

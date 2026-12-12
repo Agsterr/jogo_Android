@@ -97,6 +97,14 @@ class TemaDeBlocos {
       Color(0xFF66BB6A),
       Color(0xFFC62828),
     ], evento: 'natal-2026'),
+    TemaDeBlocos('ano-novo', 'Ano Novo', [
+      Color(0xFFFFD54F),
+      Color(0xFFE0E0E0),
+      Color(0xFFFFE9A8),
+      Color(0xFF5C6BC0),
+      Color(0xFFF8BBD0),
+      Color(0xFF283593),
+    ], evento: 'ano-novo-2027'),
     TemaDeBlocos('chama', 'Chama', [
       Color(0xFFFF2D2D),
       Color(0xFFFF6A00),
