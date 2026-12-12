@@ -82,6 +82,40 @@ void main() {
     );
   });
 
+  // Ícone de Natal (temporada): o mesmo "T" de blocos com gorro de Papai Noel, em tons de Natal. O ícone padrão
+  // continua em docs/artes; as duas versões ficam guardadas em android/icones (padrao e natal).
+  testWidgets('ícone de Natal 512', (tester) async {
+    await desenhar(
+      tester,
+      const Size(512, 512),
+      const DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFF1B5E3A), Color(0xFF0B2A1E)],
+          ),
+        ),
+        child: CustomPaint(painter: _IconeNatal(neve: true), size: Size.infinite),
+      ),
+      'icone-natal-512',
+      pasta: '../docs/artes/natal',
+    );
+  });
+
+  testWidgets('ícone de Natal adaptativo (frente) 432', (tester) async {
+    await desenhar(
+      tester,
+      const Size(432, 432),
+      const Padding(
+        padding: EdgeInsets.all(56),
+        child: CustomPaint(painter: _IconeNatal(), size: Size.infinite),
+      ),
+      'icone-natal-adaptativo-frente',
+      pasta: '../docs/artes/natal',
+    );
+  });
+
   // Frente do ícone adaptativo (fundo transparente; a área segura é o círculo de 66% do centro).
   testWidgets('ícone adaptativo (frente) 432', (tester) async {
     await desenhar(
@@ -172,4 +206,66 @@ class _Pilha extends CustomPainter {
 
   @override
   bool shouldRepaint(_Pilha antigo) => false;
+}
+
+/// O "T" de blocos do ícone, em cores de Natal, com gorro de Papai Noel no bloco do meio de cima.
+class _IconeNatal extends CustomPainter {
+  const _IconeNatal({this.neve = false});
+
+  /// Pontinhos de neve no fundo (só no ícone quadrado; no adaptativo o fundo é do sistema).
+  final bool neve;
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    if (neve) {
+      for (final (fx, fy, fr) in const [
+        (0.12, 0.14, 4.0),
+        (0.30, 0.07, 3.0),
+        (0.52, 0.10, 2.5),
+        (0.76, 0.08, 4.0),
+        (0.90, 0.20, 3.0),
+        (0.08, 0.40, 3.0),
+        (0.93, 0.46, 3.5),
+        (0.15, 0.72, 4.0),
+        (0.86, 0.74, 3.0),
+        (0.30, 0.90, 3.0),
+        (0.64, 0.92, 4.0),
+        (0.50, 0.83, 2.5),
+      ]) {
+        canvas.drawCircle(Offset(fx * s.width, fy * s.height), fr, Paint()..color = const Color(0xB3FFFFFF));
+      }
+    }
+    final c = s.width * 0.22;
+    final x = (s.width - 3 * c) / 2, y = (s.height - 2 * c) / 2 + c * 0.1;
+    const cores = [Color(0xFFE53935), Color(0xFFFFD54F), Color(0xFF43A047), Color(0xFFF5F5F5)];
+    pintarBloco(canvas, Rect.fromLTWH(x, y, c, c), cores[0]);
+    pintarBloco(canvas, Rect.fromLTWH(x + c, y, c, c), cores[1]);
+    pintarBloco(canvas, Rect.fromLTWH(x + 2 * c, y, c, c), cores[2]);
+    pintarBloco(canvas, Rect.fromLTWH(x + c, y + c, c, c), cores[3]);
+
+    // Gorro de Papai Noel sobre o bloco dourado do meio.
+    final topo = y + c * 0.04;
+    final gorro = Path()
+      ..moveTo(x + c * 1.02, topo)
+      ..quadraticBezierTo(x + c * 1.15, topo - c * 0.85, x + c * 1.95, topo - c * 0.62)
+      ..quadraticBezierTo(x + c * 2.0, topo - c * 0.2, x + c * 1.98, topo)
+      ..close();
+    canvas.drawPath(gorro, Paint()..color = const Color(0xFFD32F2F));
+    canvas.drawPath(
+      gorro,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = c * 0.04
+        ..color = const Color(0xFF8E1B1B),
+    );
+    final aba = RRect.fromRectAndRadius(
+      Rect.fromLTWH(x + c * 0.92, topo - c * 0.16, c * 1.16, c * 0.28),
+      Radius.circular(c * 0.14),
+    );
+    canvas.drawRRect(aba, Paint()..color = Colors.white);
+    canvas.drawCircle(Offset(x + c * 1.95, topo - c * 0.64), c * 0.17, Paint()..color = Colors.white);
+  }
+
+  @override
+  bool shouldRepaint(_IconeNatal antigo) => false;
 }

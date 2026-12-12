@@ -37,3 +37,7 @@ nome (um teste confere).
   `main`, regere depois do merge.
 - Imagem de destaque por idioma: `docs/artes/destaque-1024x500.png` (pt), `docs/play-store/en/destaque-en-1024x500.png` e
   `docs/play-store/es/destaque-es-1024x500.png` (`test/artes_test.dart`).
+
+## Ícone do app: padrão e Natal
+`ferramentas/trocar_icone.sh padrao|natal` copia o conjunto de `app/android/icones/<modo>` para `app/android/app/src/main/res`. As duas versões são geradas por
+`test/artes_test.dart` (`flutter test test/artes_test.dart --dart-define=CAPTURAS=true`) e redimensionadas com ImageMagick, como na seção do ícone acima.

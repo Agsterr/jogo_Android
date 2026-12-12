@@ -29,7 +29,10 @@ import 'baus_tela.dart';
 import 'conquistas_tela.dart';
 import 'passe_tela.dart';
 import 'arena_tela.dart';
+import '../widgets/festa_animada.dart';
+import '../jogo/festas.dart';
 import 'estatisticas_tela.dart';
+import 'festas_tela.dart';
 import 'jogo_tela.dart';
 import 'loja_tela.dart';
 import 'mapa_tela.dart';
@@ -105,6 +108,10 @@ class _InicioTelaState extends State<InicioTela> {
         child: Stack(
           children: [
             const Positioned.fill(child: CustomPaint(painter: _BlocosDeFundo())),
+            if (_tipoDaFesta(hoje) case final tipo?)
+              Positioned.fill(
+                child: IgnorePointer(child: FestaAnimada(tipo: tipo)),
+              ),
             SafeArea(
               child: ListenableBuilder(
                 listenable: p,
@@ -184,6 +191,34 @@ class _InicioTelaState extends State<InicioTela> {
                           GestureDetector(
                             onTap: () => mostrarDica(context, Dicas.eventos),
                             child: _BannerEvento(progresso: p, agora: hoje),
+                          ),
+                          const SizedBox(height: 14),
+                        ],
+                        if (Festas.ativa(hoje)) ...[
+                          IntrinsicHeight(
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Expanded(
+                                  child: _Atalho(
+                                    icone: Icons.redeem_rounded,
+                                    titulo: t('Festas de fim de ano'),
+                                    subtitulo: p.festasProntas(hoje) > 0
+                                        ? t(
+                                            p.festasProntas(hoje) == 1
+                                                ? '{0} presente para pegar!'
+                                                : '{0} presentes para pegar!',
+                                            [p.festasProntas(hoje)],
+                                          )
+                                        : t('Um presente por dia até 3/1'),
+                                    cores: const [Color(0xFFE53935), Color(0xFF2E7D32)],
+                                    contorno: const Color(0xFF5A1010),
+                                    selo: p.festasProntas(hoje),
+                                    aoTocar: () => _abrir(FestasTela(servicos: servicos)),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                           const SizedBox(height: 14),
                         ],
@@ -861,6 +896,13 @@ class _Bau extends StatelessWidget {
 }
 
 /// Evento com prazo (com tema grátis) ou aviso de gemas em dobro no fim de semana.
+/// Neve no Natal e brilhos no Ano Novo (só enquanto o evento estiver ativo).
+TipoDeFesta? _tipoDaFesta(DateTime agora) => switch (eventoAtivo(agora)?.id) {
+  'natal-2026' => TipoDeFesta.natal,
+  'ano-novo-2027' => TipoDeFesta.anoNovo,
+  _ => null,
+};
+
 class _BannerEvento extends StatelessWidget {
   const _BannerEvento({required this.progresso, required this.agora});
 
@@ -913,7 +955,9 @@ class _BannerEvento extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  t('Gemas em dobro · toque e saiba mais'),
+                  evento != null && evento.descontoTemas > 0
+                      ? t('Gemas em dobro · temas -{0}% · toque e saiba mais', [evento.descontoTemas])
+                      : t('Gemas em dobro · toque e saiba mais'),
                   style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, height: 1.15),
                 ),
               ],

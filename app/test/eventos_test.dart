@@ -13,9 +13,10 @@ void main() {
   });
 
   test('evento de Natal e gemas em dobro', () {
-    expect(eventoAtivo(DateTime(2026, 12, 17, 23)), isNull);
-    expect(eventoAtivo(DateTime(2026, 12, 18))?.id, 'natal-2026');
-    expect(eventoAtivo(DateTime(2026, 12, 27)), isNull);
+    expect(eventoAtivo(DateTime(2026, 12, 13, 23)), isNull);
+    expect(eventoAtivo(DateTime(2026, 12, 14))?.id, 'natal-2026');
+    expect(eventoAtivo(DateTime(2026, 12, 27))?.id, 'ano-novo-2027', reason: 'o Ano Novo começa quando o Natal acaba');
+    expect(eventoAtivo(DateTime(2027, 1, 4)), isNull);
     expect(multiplicadorDeGemas(DateTime(2026, 12, 22, 10)), 2); // terça, mas no evento
     expect(eventoAtivo(DateTime(2026, 11, 17))?.id, 'festival-2026');
     expect(multiplicadorDeGemas(DateTime(2027, 1, 12, 10)), 1); // terça sem evento

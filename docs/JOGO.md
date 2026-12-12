@@ -261,3 +261,15 @@ ouvindo a própria música): liga em *Como jogar > Música de fundo*, só toca c
 - Prêmios de 3, 7, 14 e 30 dias (gemas, baú nos 14 e 30, tema Chama aos 30) são pagos na **primeira rodada do dia** (`Progresso.registrarDiaAtivo`);
   se não for no Desafio, aparece um aviso. Pular um dia zera; há a recuperação 1 vez por semana. Quem já tinha fogo continua dele.
 - O Desafio continua dando +5 gemas, baú, figurinha e XP; só não mexe mais no fogo sozinho.
+
+## Festas de fim de ano (Natal e Ano Novo, 2026/27)
+- **Eventos** (`app/lib/jogo/eventos.dart`): *Natal* de 14/12 a 26/12 (tema Natal grátis) e *Ano Novo* de 27/12 a 3/1 (tema Ano Novo grátis). Os dois dão
+  gemas em dobro, **30% de desconto nos temas da Loja** (preço riscado e novo preço; `descontoDosTemas`) e mostram a oferta de gemas do evento.
+- **Calendário de presentes** (`app/lib/jogo/festas.dart`, tela `festas_tela.dart`): 21 dias, de 14/12 a 3/1. 5 gemas nos dias comuns, 10 a cada 7º dia e
+  prêmios grandes (com baú) na véspera de Natal (20), no Natal (50), no Réveillon (30) e no Ano Novo (100). Dá para pegar um dia atrasado até o fim;
+  Encaixa+ recebe as gemas em dobro. Tile "Festas de fim de ano" na tela inicial com selo dos presentes para pegar.
+- **Efeito na tela inicial**: neve no Natal e brilhos dourados no Ano Novo (`app/lib/widgets/festa_animada.dart`); some com "reduzir animações".
+- **Ícone de Natal**: o app ganhou ícone com gorro de Papai Noel. O **padrão não foi apagado**: as duas versões ficam em `app/android/icones/padrao` e
+  `app/android/icones/natal`. Para voltar depois das festas: `ferramentas/trocar_icone.sh padrao` e subir uma versão nova. O ícone da loja (512) é
+  separado: `docs/artes/natal/icone-natal-512.png` (Natal) e `docs/artes/icone-512.png` (padrão), trocado na Play Console.
+- **Depois de 4/1/2027**: os eventos e o calendário acabam sozinhos; falta só voltar o ícone (comando acima).

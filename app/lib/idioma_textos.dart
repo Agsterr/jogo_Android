@@ -5,6 +5,30 @@ abstract final class Textos {
 }
 
 const _en = <String, String>{
+  'Festas de fim de ano': 'End-of-year festivities',
+  '🎁 +{0} gemas e um baú!': '🎁 +{0} gems and a chest!',
+  '🎁 +{0} gemas!': '🎁 +{0} gems!',
+  '{0} presente para pegar!': '{0} gift to collect!',
+  '{0} presentes para pegar!': '{0} gifts to collect!',
+  'Tudo pego por hoje. Volte amanhã!': 'All collected for today. Come back tomorrow!',
+  'Um presente por dia, de 14/12 a 3/1. Esqueceu um dia? Dá para pegar depois, até o fim.':
+      'One gift a day, from 12/14 to 1/3. Missed a day? You can still collect it until the end.',
+  'Hoje': 'Today',
+  'baú': 'chest',
+  'Véspera de Natal': 'Christmas Eve',
+  'Réveillon': 'New Year\'s Eve',
+  'Ano Novo': 'New Year',
+  'Um presente por dia até 3/1': 'One gift a day until 1/3',
+  'Gemas em dobro · temas -{0}% · toque e saiba mais': 'Double gems · themes -{0}% · tap to learn more',
+  'Promoção de fim de ano: temas com {0}% de desconto!': 'End-of-year sale: themes {0}% off!',
+  'Nas festas de fim de ano (Natal e Ano Novo) os temas da Loja ficam com 30% de desconto.':
+      'During the end-of-year festivities (Christmas and New Year) Shop themes are 30% off.',
+  'De 14/12 a 3/1 tem um presente por dia: gemas, e baú no Natal, na véspera, no Réveillon e no Ano Novo.': 'From 12/14 to 1/3 there is a gift every day: gems, plus a chest on Christmas, Christmas Eve, New Year\'s Eve and New Year.',
+  'Toque no dia aberto para pegar. Esqueceu um dia? Dá para pegar depois, até o fim do calendário.':
+      'Tap an open day to collect. Missed a day? You can collect it later, until the calendar ends.',
+  'No Natal e no Ano Novo tem tema de blocos grátis, gemas em dobro e 30% de desconto nos temas da Loja.':
+      'At Christmas and New Year there is a free block theme, double gems and 30% off Shop themes.',
+  'Com o Encaixa+ as gemas do calendário vêm em dobro.': 'With Encaixa+ the calendar gems are doubled.',
   '🔥 {0} dias seguidos! +{1} gemas': '🔥 {0} days in a row! +{1} gems',
   'Dias seguidos jogando': 'Days in a row playing',
   'Sua sequência': 'Your streak',
@@ -815,6 +839,30 @@ const _en = <String, String>{
 };
 
 const _es = <String, String>{
+  'Festas de fim de ano': 'Fiestas de fin de año',
+  '🎁 +{0} gemas e um baú!': '🎁 ¡+{0} gemas y un cofre!',
+  '🎁 +{0} gemas!': '🎁 ¡+{0} gemas!',
+  '{0} presente para pegar!': '¡{0} regalo por recoger!',
+  '{0} presentes para pegar!': '¡{0} regalos por recoger!',
+  'Tudo pego por hoje. Volte amanhã!': '¡Todo recogido por hoy. Vuelve mañana!',
+  'Um presente por dia, de 14/12 a 3/1. Esqueceu um dia? Dá para pegar depois, até o fim.':
+      'Un regalo por día, del 14/12 al 3/1. ¿Olvidaste un día? Puedes recogerlo después, hasta el final.',
+  'Hoje': 'Hoy',
+  'baú': 'cofre',
+  'Véspera de Natal': 'Nochebuena',
+  'Réveillon': 'Nochevieja',
+  'Ano Novo': 'Año Nuevo',
+  'Um presente por dia até 3/1': 'Un regalo por día hasta el 3/1',
+  'Gemas em dobro · temas -{0}% · toque e saiba mais': 'Gemas dobles · temas -{0}% · toca para saber más',
+  'Promoção de fim de ano: temas com {0}% de desconto!': '¡Oferta de fin de año: temas con {0}% de descuento!',
+  'Nas festas de fim de ano (Natal e Ano Novo) os temas da Loja ficam com 30% de desconto.':
+      'En las fiestas de fin de año (Navidad y Año Nuevo) los temas de la Tienda tienen 30% de descuento.',
+  'De 14/12 a 3/1 tem um presente por dia: gemas, e baú no Natal, na véspera, no Réveillon e no Ano Novo.':
+      'Del 14/12 al 3/1 hay un regalo por día: gemas, y un cofre en Navidad, Nochebuena, Nochevieja y Año Nuevo.',
+  'Toque no dia aberto para pegar. Esqueceu um dia? Dá para pegar depois, até o fim do calendário.':
+      'Toca un día abierto para recogerlo. ¿Olvidaste un día? Puedes recogerlo después, hasta el final del calendario.',
+  'No Natal e no Ano Novo tem tema de blocos grátis, gemas em dobro e 30% de desconto nos temas da Loja.': 'En Navidad y Año Nuevo hay un tema de bloques gratis, gemas dobles y 30% de descuento en los temas de la Tienda.',
+  'Com o Encaixa+ as gemas do calendário vêm em dobro.': 'Con Encaixa+ las gemas del calendario se duplican.',
   '🔥 {0} dias seguidos! +{1} gemas': '🔥 ¡{0} días seguidos! +{1} gemas',
   'Dias seguidos jogando': 'Días seguidos jugando',
   'Sua sequência': 'Tu racha',

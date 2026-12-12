@@ -47,6 +47,7 @@ abstract final class CodigoProgresso {
     'amigosFeitos',
     'bauItens',
     'ultimas',
+    'festasPegas',
   };
 
   /// Esta chave do `SharedPreferences` faz parte do progresso que vai no código?

@@ -41,7 +41,8 @@ class LojaTela extends StatelessWidget {
       if (tema.evento != null) await p.guardarTema(tema);
       return p.usarTema(tema);
     }
-    if (await p.comprarTema(tema)) return p.usarTema(tema);
+    final desconto = descontoDosTemas(servicos.hoje());
+    if (await p.comprarTema(tema, preco: precoComDesconto(tema.preco, desconto))) return p.usarTema(tema);
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t('Gemas insuficientes.'))));
     }
@@ -126,12 +127,37 @@ class LojaTela extends StatelessWidget {
                 const SizedBox(height: 20),
                 Text(t('Temas'), style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
                 Text(t('Mude as cores das peças.'), style: TextStyle(color: Cores.textoFraco)),
+                if (descontoDosTemas(servicos.hoje()) > 0)
+                  Container(
+                    margin: const EdgeInsets.only(top: 8),
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: Cores.ouro.withValues(alpha: 0.16),
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: Cores.ouro.withValues(alpha: 0.7)),
+                    ),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.local_offer_rounded, color: Cores.ouro),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            t('Promoção de fim de ano: temas com {0}% de desconto!', [
+                              descontoDosTemas(servicos.hoje()),
+                            ]),
+                            style: const TextStyle(fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 for (final t in TemaDeBlocos.todos) ...[
                   const SizedBox(height: 8),
                   _ItemTema(
                     tema: t,
                     temTema: p.temTema(t, eventoAtivo: eventoAtivo(servicos.hoje())?.id),
                     emUso: p.temaAtivo.id == t.id,
+                    desconto: descontoDosTemas(servicos.hoje()),
                     aoTocar: () => _escolherTema(context, t),
                   ),
                 ],
@@ -275,10 +301,19 @@ class _Aviso extends StatelessWidget {
 }
 
 class _ItemTema extends StatelessWidget {
-  const _ItemTema({required this.tema, required this.temTema, required this.emUso, required this.aoTocar});
+  const _ItemTema({
+    required this.tema,
+    required this.temTema,
+    required this.emUso,
+    required this.aoTocar,
+    this.desconto = 0,
+  });
 
   final TemaDeBlocos tema;
   final bool temTema, emUso;
+
+  /// Desconto (%) da promoção em andamento; 0 se não há.
+  final int desconto;
   final VoidCallback aoTocar;
 
   @override
@@ -315,7 +350,24 @@ class _ItemTema extends StatelessWidget {
           ? Text(t('Usar'))
           : bloqueado
           ? const Icon(Icons.lock_rounded, size: 20)
-          : Row(mainAxisSize: MainAxisSize.min, children: [const IconeGema(tamanho: 16), Text(' ${tema.preco}')]),
+          : Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const IconeGema(tamanho: 16),
+                if (desconto > 0) ...[
+                  Text(
+                    ' ${tema.preco}',
+                    style: const TextStyle(
+                      fontSize: 12,
+                      decoration: TextDecoration.lineThrough,
+                      color: Color(0x99000000),
+                    ),
+                  ),
+                  Text(' ${precoComDesconto(tema.preco, desconto)}'),
+                ] else
+                  Text(' ${tema.preco}'),
+              ],
+            ),
     );
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 10, 12, 10),

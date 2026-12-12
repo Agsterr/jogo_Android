@@ -244,10 +244,12 @@ void main() {
     final s = await servicosDeTeste(valores: {'gemas': 42}, hoje: DateTime(2026, 12, 22, 20));
     addTearDown(() => s.progresso.usarTema(TemaDeBlocos.classico));
     await tester.pumpWidget(appDeTeste(s));
-    await tester.pumpAndSettle();
+    // A neve do Natal anima sem parar: com pumpAndSettle o teste nunca assentaria.
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
     expect(find.text('Natal'), findsWidgets);
     await tester.tap(find.text('Tema\ngrátis'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 1));
     expect(s.progresso.temaAtivo.id, 'natal');
     await capturar(tester, '13-evento-natal');
     await tester.pumpWidget(appDeTeste(s, tela: LojaTela(servicos: s)));

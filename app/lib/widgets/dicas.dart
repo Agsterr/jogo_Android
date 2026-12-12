@@ -114,6 +114,14 @@ abstract final class Dicas {
     'Durante o evento, linhas de uma cor e tabuleiro limpo dão gemas EM DOBRO.',
     'Alguns eventos dão um tema de blocos grátis: pegue antes de acabar, ele fica com você para sempre.',
     'Todo fim de semana (sexta 18h a domingo) também tem gemas em dobro.',
+    'Nas festas de fim de ano (Natal e Ano Novo) os temas da Loja ficam com 30% de desconto.',
+  ]);
+
+  static const festas = Dica('festas', 'Festas de fim de ano', Icons.redeem_rounded, Color(0xFFE53935), [
+    'De 14/12 a 3/1 tem um presente por dia: gemas, e baú no Natal, na véspera, no Réveillon e no Ano Novo.',
+    'Toque no dia aberto para pegar. Esqueceu um dia? Dá para pegar depois, até o fim do calendário.',
+    'No Natal e no Ano Novo tem tema de blocos grátis, gemas em dobro e 30% de desconto nos temas da Loja.',
+    'Com o Encaixa+ as gemas do calendário vêm em dobro.',
   ]);
 
   static const relampago = Dica('relampago', 'Relâmpago', Icons.timer_rounded, Color(0xFFFFB800), [
@@ -222,6 +230,7 @@ abstract final class Dicas {
     roda,
     progresso,
     eventos,
+    festas,
     gemas,
   ];
 }
